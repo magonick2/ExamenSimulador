@@ -1,0 +1,26 @@
+@model ExamenSimulador.Models.SimulacionViewModel
+<h3>Simulador: @Model.Producto?.Nombre</h3>
+<form asp-action="Calcular" method="post">
+    @Html.AntiForgeryToken()
+    <input type="hidden" name="productId" value="@Model.Producto?.Id" />
+    <div class="mb-3">
+        <label>Monto (S/):</label>
+        <input asp-for="Monto" class="form-control" />
+        <span asp-validation-for="Monto" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label>Plazo (Meses):</label>
+        <input asp-for="Meses" class="form-control" />
+        <span asp-validation-for="Meses" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-success">Calcular</button>
+</form>
+
+@if (Model.CuotaMensual > 0) {
+    <hr />
+    <h4>Resultado:</h4>
+    <p>TEM: @Model.Tem.ToString("F6")</p>
+    <p>Cuota Mensual: S/ @Model.CuotaMensual</p>
+    <p>Comisión: S/ @Model.Comision</p>
+    <p>Costo Total: S/ @Model.CostoTotal</p>
+}

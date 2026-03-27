@@ -1,8 +1,24 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
-}
-
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+﻿@model IEnumerable<ExamenSimulador.Models.ProductoCredito>
+<h2>Catálogo de Productos Financieros</h2>
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>TEA</th>
+            <th>Comisión</th>
+            <th>Rango Meses</th>
+            <th>Acción</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach(var item in Model) {
+            <tr>
+                <td>@item.Nombre</td>
+                <td>@item.Tea.ToString("P2")</td>
+                <td>@item.ComisionPct.ToString("P2")</td>
+                <td>@item.MinMeses - @item.MaxMeses meses</td>
+                <td><a href="/Home/Simulador?productId=@item.Id" class="btn btn-primary">Simular</a></td>
+            </tr>
+        }
+    </tbody>
+</table>
