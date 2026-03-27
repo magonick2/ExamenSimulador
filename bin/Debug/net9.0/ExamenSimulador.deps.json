@@ -1,0 +1,23 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v9.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v9.0": {
+      "ExamenSimulador/1.0.0": {
+        "runtime": {
+          "ExamenSimulador.dll": {}
+        }
+      }
+    }
+  },
+  "libraries": {
+    "ExamenSimulador/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}
